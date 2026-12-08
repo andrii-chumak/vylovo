@@ -1,12 +1,13 @@
 from aiogram import Router
-from aiogram.filters import CommandStart
+from aiogram.filters import Command
 from aiogram.types import Message
 
-router = Router()
+from app.bot.texts import get_welcome_text
+
+start_router = Router()
 
 
-@router.message(CommandStart())
-async def cmd_start(message: Message) -> None:
-    await message.answer(
-        "Привіт! Я Vylovo — бот для пошуку замовлень і вакансій у Telegram."
-    )
+@start_router.message(Command("start"))
+async def start_handler(message: Message) -> None:
+    name = message.from_user.first_name if message.from_user else "друже"
+    await message.answer(get_welcome_text(name))
