@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     supabase_url: str
     supabase_service_role_key: SecretStr
     database_url: SecretStr
+    bot_token: SecretStr
 
 
 settings = Settings()
